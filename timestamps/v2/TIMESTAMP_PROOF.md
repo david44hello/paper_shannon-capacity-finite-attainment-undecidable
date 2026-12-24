@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 13:27:36 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `35fcb61f59558fc092aa6938c99f6c750a606c45e9381320125f1fe76d00e887`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 13:27:30 UTC** (signed by DigiCert, serial `0xF9FDE243B85291DA37BA340B8D51C996`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 13:27 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981438 at 2026-12-24 13:53:07 UTC** (block hash `000000000000000000010c9908beae9d194756fec1e66e53d188e20d217633e9`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `35fcb61f59558fc092aa6938c99f6c750a606c45e9381320125f1fe76d00e887`) at **`2026-12-24 13:27:30 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `shannon_capacity_finite_attainment_undecidable_v2.pdf.tsr` certifies `shannon_capacity_finite_attainment_undecidable_v2.pdf` (SHA-256 `432274a688a2f03eaa851ac5eb580f56c078c36b06ce8fe1eadfdd2a56d829b7`) at **`2026-12-24 13:27:30 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `35fcb61f59558fc092aa6938c99f6c750a606c45e9381320125f1fe76d00e887`) — **Pending Bitcoin confirmation — submitted 2026-12-24 13:27 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `shannon_capacity_finite_attainment_undecidable_v2.pdf.ots` certifies `shannon_capacity_finite_attainment_undecidable_v2.pdf` (SHA-256 `432274a688a2f03eaa851ac5eb580f56c078c36b06ce8fe1eadfdd2a56d829b7`) — **Pending Bitcoin confirmation — submitted 2026-12-24 13:27 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `35fcb61f59558fc092aa6938c99f6c750a606c45e9381320125f1fe76d00e887`) — **Confirmed in Bitcoin block #981438 at `2026-12-24 13:53:07 UTC`** (block `000000000000000000010c9908beae9d194756fec1e66e53d188e20d217633e9`).
+- **OpenTimestamps (`.ots`):** `shannon_capacity_finite_attainment_undecidable_v2.pdf.ots` certifies `shannon_capacity_finite_attainment_undecidable_v2.pdf` (SHA-256 `432274a688a2f03eaa851ac5eb580f56c078c36b06ce8fe1eadfdd2a56d829b7`) — **Confirmed in Bitcoin block #981438 at `2026-12-24 13:53:07 UTC`** (block `000000000000000000010c9908beae9d194756fec1e66e53d188e20d217633e9`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25601804
