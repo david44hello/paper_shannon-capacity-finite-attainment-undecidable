@@ -1,40 +1,34 @@
 # No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** `v2` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/PHPHF.QOMZN  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25601804  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25326767
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known*.
+## Abstract
 
-## Summary
+Given a connected finite graph and its exact Shannon capacity, promised to be an integer, it is undecidable whether a finite strong power attains that capacity. This holds even with a fitting matrix over the fixed field of order 41 whose rank certifies the capacity, and with a prescribed exponential bound on the relative deficit at every length. We encode a finite permutation test in an ordinary confusability graph. At equality, two counting inequalities force exact agreement of local records. Individual occurrences can still be matched in many ways. We use words with one or two marked positions to recover products of matrices of orthogonal projections. They yield a finite-dimensional strategy for a tailored nonlocal game. Finally we use complementary graphs to make the relative deficit exponentially small while preserving every length attaining the rank bound.
 
-Given a connected finite graph and its exact Shannon capacity, promised to be an integer, we prove that it is undecidable whether a finite strong power attains that capacity — even with a fitting matrix over the fixed field of order `41` whose rank certifies the capacity, and with a prescribed exponential bound `C⁻ⁿ` on the relative deficit `1 − α(G^⊠n)/Q^n` at every length `n ≥ 1`. Encoding a finite permutation test in an ordinary confusability graph, two counting inequalities at equality force exact agreement of local records while words with one or two marked positions recover products of orthogonal-projection matrices yielding a finite-dimensional strategy for a tailored nonlocal game; complementary graphs then shrink the relative deficit exponentially while preserving every attaining length.
+## Lean 4 Verification
 
-## Repository Contents
+All 9 of 9 compared statements are proved unconditionally from Lean's three standard axioms alone, with no cited hypotheses, no unproved proof steps, and no external computer checks; checked with `lake comparator` using `nanoda 0.4.32`.
 
-| Path | Description |
-| --- | --- |
-| `paper/shannon_capacity_finite_attainment_undecidable_v1.pdf` | Frozen `v1` manuscript PDF (10 pages) |
-| `paper/shannon_capacity_finite_attainment_undecidable.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`33` distinct mapped declarations across `27` `.lean` files, `0` custom axioms, net `0` unproved cited inputs) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+Theorem numbers as in version 2 of the paper.
 
-## Lean 4 Verification Scope
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_shannon-capacity-finite-attainment-undecidable/
 
-- **Scope (`33` distinct mapped declarations across `34` mapped rows, `0` custom axioms, net `0` unproved cited inputs; Lemma 2, Lemma 3 as stated, Proposition 4, Sections 3–5 code-level arguments, and computability of the reduction remain in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`, elementary steps of the proofs from Lean's three standard axioms alone: the rank bound for codes; Lemma 5; Proposition 6 at each input, with `Θ(G) = Q′`; the pointwise conclusion of Theorem 1 given a nonempty graph with fitting ranks at most `Q` over both fields of orders `41` and `83` and with attainment of `Q` equivalent to halting; the existence of the complementary graphs `D` and `B` of Section 6; the two-prime tests in the proof of Lemma 3; and the elementary and numerical steps of Sections 4 and 7. Lemma 2 (derived from the tailored-game theorem of Bowen, Chapman, and Vidick), Lemma 3 as stated, Proposition 4, the arguments of Sections 3–5, and the computability of the map in Theorem 1 remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+## Contents
 
-## How to Verify
+- `paper/shannon_capacity_finite_attainment_undecidable_v2.pdf`: the paper (v2, 10 pages).
+- `paper/shannon_capacity_finite_attainment_undecidable_v2.tex`: its LaTeX source.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `THIRD_PARTY.md` and `NOTICE`: third-party Apache-2.0 provenance and Lean v4.35.0 adaptation notices.
+- `SHA256SUMS`: checksums of the files.
 
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.

@@ -1,20 +1,12 @@
 cff-version: 1.2.0
-message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
-title: "No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known (Lean 4 Companion)"
-type: software
+message: "If you cite this preprint, please use the metadata below."
+title: "No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known"
+type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "1"
-date-released: "2026-12-17"
+version: "v2"
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25326767"
 repository-code: "https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable"
-license: "Apache-2.0"
-preferred-citation:
-  type: article
-  title: "No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known"
-  authors:
-    - family-names: "Goel"
-      given-names: "Dave"
-      orcid: "https://orcid.org/0009-0008-7568-1943"
-  year: 2026

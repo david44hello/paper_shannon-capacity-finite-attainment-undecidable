@@ -1,7 +1,7 @@
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "shannonattain"
-version = "0.1.0"
-defaultTargets = ["ShannonAttain"]
+version = "0.2.0"
+defaultTargets = ["ShannonAttain", "RegistrySolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -13,5 +13,23 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0"
 
 [[lean_lib]]
+name = "V9Upstream"
+globs = ["V9Upstream.+"]
+
+[[lean_lib]]
+name = "MIPStarRE"
+globs = ["MIPStarRE.+"]
+
+[[lean_lib]]
+name = "MIPRE"
+globs = ["MIPRE.+"]
+
+[[lean_lib]]
 name = "ShannonAttain"
 globs = ["ShannonAttain", "ShannonAttain.+"]
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"

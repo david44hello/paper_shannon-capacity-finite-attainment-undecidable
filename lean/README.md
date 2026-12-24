@@ -1,10 +1,33 @@
-# Lean proofs: codes, fitting matrices and the amplification step for finite attainment of Shannon capacity
+# Lean 4 formalization: finite attainment of Shannon capacity is undecidable even when the capacity is given
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable).
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_shannon-capacity-finite-attainment-undecidable/
 
-The paper's main theorem, that finite attainment of the Shannon capacity is undecidable even when the capacity is given, rests on a test derived from the tailored-game theorem of Bowen, Chapman and Vidick (Lemma 2), on the matrix Lemma 3, on Proposition 4 and on the code-level arguments of Sections 3 to 5; these are not formalized here, and the computability of the map is not stated in Lean. This folder proves in Lean 4, with Mathlib, the framework of codes, Shannon capacity and fitting matrices with the rank bound, Lemma 5 and Proposition 6 at each input, with the identity `Θ(G) = Q'`, the main theorem at a single input (for every graph whose attainment of its rank bound is equivalent to a given proposition), the existence of the complementary graphs of Section 6, the elementary steps of Section 4, the two-prime tests in the proof of Lemma 3, and the numerical and algebraic steps of Section 7. They are proved from Lean's three standard axioms, with no other axiom, no cited result and no computer check assumed.
+<!-- LIVE-LINKS-START -->
+<!-- LIVE-LINKS-END -->
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+Theorem numbers as in version 1 of the paper.
+
+Lean 4 source: https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable/tree/main/lean
+
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable) ([doi:10.5281/zenodo.25326767](https://doi.org/10.5281/zenodo.25326767)). All 9 of 9 compared statements are proved unconditionally from Lean's three standard axioms alone, with no cited hypotheses, no unproved proof steps, and no external computer checks; checked with `lake comparator` using `nanoda 0.4.32`.
+
+## Scope and assumptions
+
+This folder proves in Lean 4 (`v4.35.0`), with Mathlib, **all six main results of version 1 of the paper together with the three corollaries of Theorem 1 and the Sections 4–5 converse**, with **no cited hypotheses, no unproved proof steps, and no external computer checks**:
+
+- **Theorem 1** (`ShannonAttain.theorem1_main`): for every integer `C ≥ 2`, there is a computable map from programs (`Nat.Partrec.Code`) to connected finite graphs `G`, integers `Q ≥ 5`, and `𝔽_41`-fitting matrices of rank `Q` certifying `Θ(G) = Q`, with exponential relative deficit `0 ≤ 1 - α(G^{⊠ n}) / Q^n ≤ C^{-n}` for every `n ≥ 1`, and `L(G) ≠ ∅` if and only if the program halts on empty input (`HaltsOnEmpty`).
+- **Theorem 1, "In particular" — undecidability** (`ShannonAttain.theorem1_undecidable`): for every integer `C ≥ 2`, no computable predicate agrees with `L(G) ≠ ∅` on the promise instances of Theorem 1.
+- **Theorem 1, "In particular" — promise r.e.-completeness** (`ShannonAttain.theorem1_re_complete`): for every integer `C ≥ 2`, `L(G) ≠ ∅` on the promise instances of Theorem 1 is both recursively enumerable and many-one r.e.-hard.
+- **Theorem 1, "In particular" — no computable bound on the first attaining length** (`ShannonAttain.theorem1_no_computable_bound`): for every integer `C ≥ 2`, there is no computable upper bound on the least attaining length of attaining promise instances (with `L(G) ≠ ∅`), neither in terms of `Q` alone nor in terms of the encoded input.
+- **Lemma 2** (`ShannonAttain.lemma2_test`): computable map from programs to valid finite permutation tests with perfect-action completeness and finite-dimensional complex unitary-model soundness. Derived unconditionally from the tailored halting reduction `TMIP* = RE` of Bowen, Chapman, and Vidick, which is itself formally proved in the vendored Apache-2.0 libraries `MIPRE`, `MIPStarRE`, and `V9Upstream` (see [THIRD_PARTY.md](../THIRD_PARTY.md)).
+- **Lemma 3** (`ShannonAttain.lemma3_switch`): computable construction sending every `nZ ≥ 1` to outgoing and incoming symmetric switch matrices over `𝔽_41, 𝔽_53, 𝔽_71, 𝔽_83` and `ℝ` (with explicit rational entries) satisfying the diagonal, rank-product, real positive-semidefiniteness, and separation properties.
+- **Proposition 4 and Sections 4–5 converse** (`ShannonAttain.prop4_and_converse`): computable map from valid permutation tests to nonempty finite graphs `A` with `𝔽_41` and `𝔽_83` fitting matrices of rank at most `Q ≥ 1`, yielding `α(A^{⊠ n}) = Q^n` from any `n`-point perfect action (Proposition 4) and recovering a finite-dimensional complex unitary model from any `n ≥ 1` with `α(A^{⊠ n}) = Q^n` (Sections 4–5).
+- **Lemma 5** (`ShannonAttain.lemma5_proper_stmt`, also `ShannonAttain.lemma5_proper`): for finite graphs `X` and `Y` with fitting matrices over one common field `F` of ranks at most `l` and strictly less than `l`, respectively, every code of size `l^n` on `X ∨ Y` uses only letters of `X`.
+- **Proposition 6** (`ShannonAttain.prop6_amplify_effective`, and pointwise `ShannonAttain.prop6_amplify`): computable amplification taking `(C, A, Q, M_41, M_83)` — for every integer `C ≥ 2`, finite nonempty graph `A`, `Q ≥ 1`, and `𝔽_41`- and `𝔽_83`-fitting matrices of ranks at most `Q` — to a connected finite graph `G`, integer `Q' ≥ 5`, and `𝔽_41`-fitting matrix of exact rank `Q'` certifying `Θ(G) = Q'`, with relative deficit at most `C^{-n}` and `α(G^{⊠ n}) = (Q')^n ↔ α(A^{⊠ n}) = Q^n` for every `n ≥ 1` (preserving the positive lengths attaining the supplied rank bound `Q`).
+
+Every theorem is proved from Lean's three standard axioms alone, with no `sorry`, no custom `axiom`, and no `native_decide`. Effectivity is formalized using Mathlib's `Computable` on the stated finite encodings; Turing machines are represented by Mathlib's `Nat.Partrec.Code`, and finite permutation test acceptance predicates by finite CNF formulas.
+
+Full statement alignment, definitions, and proof differences: [WHAT_TO_READ.md](WHAT_TO_READ.md) and [CLAIM_MAP.tsv](CLAIM_MAP.tsv). All nine compared statements stand in the standalone pure-Mathlib file [RegistryChallenge.lean](RegistryChallenge.lean) and are matched by [RegistrySolution.lean](RegistrySolution.lean).
 
 ## How to verify
 
@@ -13,10 +36,9 @@ What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO
 
        bash scripts/check.sh
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+   It verifies the hashes of the frozen statement files, scans the sources for forbidden constructs, fetches compiled Mathlib artifacts, builds the full library and `RegistrySolution`, and confirms that Lean's `#print axioms` output for every mapped declaration matches [AUDIT.md](AUDIT.md).
+3. To check the nine compared theorems independently with `lake comparator`, run in this folder:
 
-       Audited 33 distinct declarations across 34 mapped rows (22 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+       lake comparator --config=comparator.json
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

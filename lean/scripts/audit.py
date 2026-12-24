@@ -21,6 +21,7 @@ FORBIDDEN_CHALLENGE = re.compile(
     r"\b(?:admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
     r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
 )
+THIRD_PARTY_PREFIXES = ("MIPRE/", "MIPStarRE/", "V9Upstream/")
 IDENT = r"[^\W\d][\w']*"
 NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")
 REPORT = re.compile(
@@ -33,8 +34,54 @@ def fail_walk(error):
     raise error
 
 
+def strip_lean_comments(text: str) -> str:
+    """Replace Lean line and block comments with spaces while preserving line numbers."""
+    out = []
+    i = 0
+    n = len(text)
+    depth = 0
+    in_line = False
+    while i < n:
+        ch = text[i]
+        if in_line:
+            if ch == "\n":
+                in_line = False
+                out.append("\n")
+            else:
+                out.append(" ")
+            i += 1
+        elif depth > 0:
+            if text.startswith("/-", i):
+                depth += 1
+                out.append("  ")
+                i += 2
+            elif text.startswith("-/", i):
+                depth -= 1
+                out.append("  ")
+                i += 2
+            elif ch == "\n":
+                out.append("\n")
+                i += 1
+            else:
+                out.append(" ")
+                i += 1
+        else:
+            if text.startswith("--", i):
+                in_line = True
+                out.append("  ")
+                i += 2
+            elif text.startswith("/-", i):
+                depth = 1
+                out.append("  ")
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
 def scan_sources():
-    """Scan local Lean files, including comments, strings and hidden files."""
+    """Scan local Lean files (full text on project sources; comment-stripped code on vendored libraries)."""
     violations = []
     for folder, dirs, files in os.walk(ROOT, onerror=fail_walk):
         dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
@@ -45,8 +92,9 @@ def scan_sources():
             rel = path.relative_to(ROOT).as_posix()
             pattern = FORBIDDEN_CHALLENGE if rel == "RegistryChallenge.lean" else FORBIDDEN
             source = path.read_text(encoding="utf-8")
-            for match in pattern.finditer(source):
-                line = source.count("\n", 0, match.start()) + 1
+            text_to_scan = strip_lean_comments(source) if rel.startswith(THIRD_PARTY_PREFIXES) else source
+            for match in pattern.finditer(text_to_scan):
+                line = text_to_scan.count("\n", 0, match.start()) + 1
                 violations.append(f"{rel}:{line}: {match.group()}")
     if violations:
         raise ValueError("Forbidden Lean source constructs:\n" + "\n".join(violations))

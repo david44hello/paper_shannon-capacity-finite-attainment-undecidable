@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,enumitem}
+\dimen\footins=9.2in
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known},
+  pdfauthor={Dave Goel}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\strong}[2]{#1^{\boxtimes #2}}
+\newcommand{\one}{\mathbf 1}
+\DeclareOldFontCommand{\cal}{\relax}{\mathcal}
+\title[Finite attainment of Shannon capacity]{No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known}
+\author{Dave Goel}
+\subjclass[2020]{Primary 05C69, 94A24; Secondary 03D80, 05C76}
+\keywords{Shannon capacity, strong graph product, independence number, Haemers bound, undecidability, nonlocal games}
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25326768}{December 17, 2026}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/PHPHF.QOMZN}{mathpreprints.org/PHPHF.QOMZN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Given a connected finite graph and its exact Shannon capacity, promised to be an integer, it is undecidable whether a finite strong power attains that capacity. This holds even with a fitting matrix over the fixed field of order $41$ whose rank certifies the capacity, and with a prescribed exponential bound on the relative deficit at every length. We encode a finite permutation test in an ordinary confusability graph. At equality, two counting inequalities force exact agreement of local records. Individual occurrences can still be matched in many ways. We use words with one or two marked positions to recover products of matrices of orthogonal projections. They yield a finite-dimensional strategy for a tailored nonlocal game. Finally we use complementary graphs to make the relative deficit exponentially small while preserving every length attaining the rank bound.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PHPHF.QOMZN}{mathpreprints.org/PHPHF.QOMZN} and \href{https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 22:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25326768}{doi:10.5281/zenodo.25326768} (latest \href{https://doi.org/10.5281/zenodo.25326767}{25326767}) \textperiodcentered{} \href{https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 13:27 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25601804}{doi:10.5281/zenodo.25601804} \textperiodcentered{} \href{https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_shannon-capacity-finite-attainment-undecidable/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Statement}
+
+In a finite simple graph $G$ two vertices are \emph{confusable} if equal or adjacent. A code of length $n$ is a set of words in $V(G)^n$ such that each two distinct words have a nonconfusable pair of letters somewhere. Its maximum size is the independence number of the strong power $\strong{G}{n}$. Write
+\[
+ \Theta(G)=\sup_{n\ge1}\alpha(\strong{G}{n})^{1/n},\qquad
+ L(G)=\{n\ge1:\alpha(\strong{G}{n})=\Theta(G)^n\}.
+\]
+A fitting matrix has rows and columns indexed by vertices, ones on the diagonal and zeros on nonconfusable pairs. Its $n$-fold tensor power is the identity on any length-$n$ code, so its rank bounds $\Theta(G)$.
+
+\begin{theorem}\label{main}
+For every integer $C\ge2$ there is a computable map from Turing machines $M$ to connected finite graphs $G$, integers $Q\ge5$ and fitting matrices of rank $Q$ over $\F_{41}$ such that
+\[
+ \Theta(G)=Q,\qquad L(G)\ne\varnothing\ \Longleftrightarrow\ M\text{ halts}.
+\]
+Moreover, for every $n\ge1$,
+\[
+ 0\le 1-\frac{\alpha(\strong{G}{n})}{Q^n}\le C^{-n}.
+\]
+\end{theorem}
+In particular existence is recursively enumerable complete on this promise. The first attaining length for graphs that attain has no computable upper bound in terms of the input length, or even in terms of $Q$ alone. Either bound would permit a finite search. The theorem leaves open uniform approximation of $\Theta$ from an adjacency matrix. Indeed the number $\Theta$ in the theorem is supplied explicitly.
+
+Chen, Chen, Liang, Mao and Zuoning \cite[Theorems 14.3 and 22.1]{Chen} construct connected graphs realizing prescribed sets of attaining lengths and give examples of nonattainment with exponentially small relative deficits. We ask the recognition question. Given the graph itself, can one tell whether its set of positive attaining lengths is empty? Our reduction preserves the equality lengths of an input rank bound while imposing a prescribed exponential estimate. The complementary pairing in Section~\ref{join} uses the same pairing and binomial tail argument as the construction in \cite[Section 22.1]{Chen}.
+
+Our starting point is the tailored game theorem of Bowen, Chapman and Vidick \cite{BCV}, via a strengthening of the subgroup test of Bowen, Chapman, Lubotzky and Vidick \cite{BCLV}. Peng \cite{Peng} uses the associated finite-action gap to analyze multiuser channels. Here a code at the rank bound need never specify a common action. We recover a unitary model instead. This requires both finite-field ranks and a real inner product. We first give the argument assuming the elementary matrix lemma proved at the end. The last step uses two complementary graphs obtained from the same matrix construction over $\F_{83}$ and $\F_{41}$. In this case the binary strings have length $83\cdot41=3403$, and the relative exclusion radius $2/83+2/41$ is below $4/41$, as required by the packing argument in Section~\ref{sec:matrix}.
+
+\section{A test with an operator obstruction}
+
+Let $S$ be a finite set of generators, let $W_j$ denote the reduced words of length at most $j$ in these generators and their inverses, and write $e$ for the empty word. For permutations of a finite set use right actions, following the letters of a word in written order. A test consists of a Boolean predicate on a finite list of bits $[iw=i]$ at a point $i$. An action passes perfectly if every point passes.
+We use $K_w(i,x)=\one_{\{iw=x\}}$, so $K_{uv}=K_uK_v$ and
+$K_w$ sends a column basis vector to the one at its inverse image.
+Use $U_{uv}=U_uU_v$ for operator products too. A left permutation
+representation $\sigma$ gives the right action $iw=\sigma(w)^{-1}i$,
+which has the same return bits.
+
+\begin{lemma}\label{test}
+From $M$ one can produce such a test with the following properties.
+\begin{enumerate}
+\item If $M$ halts there is a perfect action on a nonempty finite set.
+\item Suppose that on a nonzero finite-dimensional complex Hilbert space there are unitaries for the generators, extended to words by products and adjoints. Suppose an orthonormal basis has the following property. For each basis vector $z$ and tested word $w$, either $U_w z=z$ or $U_w z$ is orthogonal to $z$. The corresponding return bits pass the predicate at every basis vector. Then $M$ halts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use \cite[Theorem 2.31 and Definitions 2.13, 2.15, 2.16 with footnotes 18--19, 2.18, 2.24, 2.27]{BCV}. In the resulting finite game each question has a disjoint set of answer variables with bit values. For a repeated question on a loop there is just one assignment \cite[Remark 2.17]{BCV}. The referee samples a pair of questions, called an edge. Certain variables are readable. Once their values on the edge are fixed, acceptance is a conjunction of binary linear equations on the edge variables and a constant bit $J=1$. List all positive-probability edges by expanding the bounded sampler. The equations can also be recovered from the decision table at each fixed readable pattern by taking all affine equations valid on the accepted section. This works since that section is affine or empty. In an empty section these equations include $J=0$.
+
+Use the answer variables at sampled questions and $J$ as generators. If there are no sampled answer variables, only $J$ remains and each supported edge has a constant decision. The same rules below force a contradiction for a rejecting edge and admit the sign flip if all accept. Conjoin the following requirements over edges, as in \cite[Definition 7.1]{BCLV}, adding the commutators between the two questions.
+\begin{enumerate}
+\item $J$ does not return. The square of each generator returns. Each commutator between generators on this edge, including $J$, returns.
+\item For each readable $X$ exactly one of $X,JX$ returns. Its bit is $0$ for $X$ and $1$ for $JX$.
+\item For every equation selected by these bits, the product of the generators with coefficient one returns. Use any fixed ordering.
+\end{enumerate}
+Products are reduced freely. Reversing the order of a product of the variables within an edge has no effect once the commutation identities hold.
+
+When $M$ halts the game has a perfect signed permutation strategy commuting along edges, with readable observables diagonal. Realize it on the doubled set of signed points, using $J$ for sign flip. The representation of signed permutations on antisymmetric functions is faithful. Thus all squares and required commutators act trivially. A readable generator acts at each signed point either as identity or as sign flip. On each edge every nonzero joint eigenspace has positive sampling probability by the normalized trace formula \cite[(7)]{BCV}. Perfection forces each selected product to be identity on the corresponding readable eigenspace, where $J$ acts as $-I$. In particular it fixes the signed difference of the two points in each corresponding pair, hence both points individually.
+
+Conversely, the mandatory identities hold on a basis and hence on the whole space. Since $\tr U_J=0$ and $U_J^2=I$, the orthogonal projection $F=(I-U_J)/2$ has positive rank. All generators commute with $F$. For each readable variable, $U_Xz$ equals $z$ or $U_Jz$, so $Fz$ has the indicated eigenvalue $+1$ or $-1$. Each selected product fixes $Fz$. The vectors $Fz$ span the range of $F$. On any one edge the subfamily with a given readable pattern spans its readable eigenspace there, by projecting the spanning family onto this eigenspace. Thus the selected products act trivially on that whole eigenspace. The generator restrictions on the range of $F$ are unitary involutions commuting within questions and along edges. At questions outside the support assign identity observables. Joint spectral measurements therefore win with probability one. This contradicts the synchronous quantum value bound $1/2$ of \cite[Theorem 2.31]{BCV} for a nonhalting machine.
+\end{proof}
+
+\section{Local records and five tests of confusability}
+
+Fix the test above, put $d=|S|$, and let $h$ be the maximum of one and the tested lengths. We use the following lemma. A matrix \emph{passes} a pair when its entry on the pair is nonzero.
+
+\begin{lemma}\label{switch}
+For any finite nonempty $Z$ one can effectively choose a positive integer $R$ and, for each of $\F_{41},\F_{53},\F_{71},\F_{83},\R$, two symmetric matrices on $Z\times[R]$, called outgoing and incoming. They have diagonal one, their two ranks at each field multiply to at most $R$, and the real matrices are positive semidefinite. Suppose an outgoing and an incoming matrix both pass the same comparison of $(z,r)$ with $(z',r')$. At different fields this implies $(z,r)=(z',r')$. At a single field it implies $r=r'$ whenever $z=z'$.
+\end{lemma}
+
+\paragraph{Logical letters.}
+A logical letter labels $W_{6h+1}$ by colors and tags. Use $|W_{12h+2}|+1$ colors. The tag comprises two fields $B,C$ to be specified, with $N$ possible tags in total. Equal colors within a letter require equal tags. At the root require the predicate on the bits of equality of the color at $w$ and at $e$. In a perfect finite action, color distinct points at distance at most $12h+2$ differently, possible greedily by the degree bound $|W_{12h+2}|-1$. The radii keep slack so that both endpoint balls include every displacement used in a detection and its immediate neighbors. The coloring distance is twice the full radius, so distinct endpoints within a displayed ball have distinct colors. Every assignment of tags now gives valid letters by recording the actual labels seen at each word. This coloring is fixed for the whole code.
+
+For generator $g$ the outgoing port has an ordered record $o$ consisting of the two balls through radius $6h$ rooted at $e,g$. The incoming port uses $g^{-1},e$ in that order. Reading a word $v$ from root $u$ means looking up $uv$ after free reduction. Thus actual endpoint records agree at the two ends of a directed edge. If there is no logical letter, a perfect action is impossible and we use a singleton graph with bound $5$ before Section~\ref{join}. Henceforth there are logical letters.
+
+\paragraph{Extra data.}
+For each possible $(g,o)$ take a distinct prime $p_{g,o}$. Set $W(g)=\prod_o p_{g,o}$, including both incoming and outgoing possibilities. Add a symbol $a\in[W(g)]$ at each port. At record $o$ identify it by a fixed bijection with a pair of coordinates of sizes $p_{g,o}$ and $W(g)/p_{g,o}$. Apply Lemma~\ref{switch} to all possible $z=(g,o,a)$ and append a further symbol $r\in[R]$ at each port. The added symbols at different ports are unrestricted. Write
+\[
+ D_0=R^d\prod_{g\in S}W(g),\qquad Q=ND_0.
+\]
+
+\paragraph{The graph $A$.}
+Two letters are confusable if they pass any one of five tests. Each test first requires every port to pass its corresponding matrix of Lemma~\ref{switch} in the indicated field. The additional requirements are as follows.
+\begin{enumerate}
+\item At $41$ require equality of central tags and all outgoing $a$ symbols.
+\item At $83$ impose the same equalities, with the port matrices for $83$.
+\item At $53$ require equality of central tags. At any port with equal records $o$ in the comparison, require equality of the first coordinate of $a$ if outgoing and the second if incoming.
+\item At $71$ use the test of $53$ with first and second exchanged.
+\item Over the reals require equality of all outgoing $a$ symbols and absence of any detection in the following paragraph. The real matrices in Section~\ref{sec:matrix} have rational entries, so nonzero tests are exact.
+\end{enumerate}
+These tests are symmetric and reflexive. All actual adjacencies are between distinct letters.
+
+\paragraph{Tag values and detections.}
+Write
+\[
+ \cI=(W_h\times W_h)\cup\{(w,w):w\in W_{2h}\}.
+\]
+Both tag fields have the same alphabet $\{\bot,L\}\cup\cA$, where $\cA$ is a cyclic group of prime order larger than $2|W_{2h}|+2|\cI|+3$. The blank $\bot$ and the symbol $L$ are distinct and neither belongs to $\cA$. In particular the group identity is a nonblank value. This loose order bound supplies both the reserved values below and the differences used as labels. Reserve $D\in\cA$. For each $(u,v)\in\cI$ choose distinct unused $a_{uv},b_{uv}\in\cA\setminus\{D\}$ and put $s=u^{-1}v$. These tag values are unrelated to the extra port symbol $a$.
+
+Label the unordered pairs of distinct elements of $\cA$ by displacements in $W_{2h}$ so that for every $w$ the edges labeled $w$ connect all of $\cA$. Indeed, for each $w$ reserve a different nonzero group difference up to sign and give all pairs of that difference label $w$. Each difference generates the group. Give remaining pairs label $e$.
+
+Changes in a field compare the two letters at the specified displacement, by default at $e$. The following is the complete list of detections.\nopagebreak
+\begin{enumerate}
+\item For each $w\in W_{2h}$, including $e$, check at every site whether in either field the displayed values at displacement $w$ are distinct elements of $\cA$ forming a pair labeled $w$. Detect exactly such pairs under this rule. Changes within $\cA$ are excluded from rule 4.
+\item A change $\bot$ versus $a_{uv}$ in $B$ is detected at the center unless $C$ at $s$ changes between $\bot$ and $b_{uv}$, with the nonblank entries in opposite letters. For $\bot$ versus $b_{uv}$ in $C$ use the reverse condition on $B$ at $s^{-1}$. In addition, detect if these two changes occur together in $B$ at $u$ and $C$ at $v$, with nonblank entries in opposite letters.
+\item A $\bot,L$ change in either field is detected at the center unless the other field changes between $\bot$ and $D$ somewhere in $W_{2h}$. A $D,L$ change is detected there unless the other field changes between blank and nonblank somewhere in $W_{2h}$.
+\item Detect all remaining changes at the center. In particular this includes $\bot,D$.
+\end{enumerate}
+
+\begin{proposition}\label{lower}
+The graph $A$ has fitting matrices over $\F_{41}$ and $\F_{83}$ of rank at most $Q$ each. A perfect action on $n$ points gives a code of size $Q^n$.
+\end{proposition}
+\begin{proof}
+In each of these fields multiply the corresponding matrix entries over the ports and impose the indicated equalities by identity matrix entries. This restricts a tensor product, allowing repeated indices. The rank is at most $Q$, or at most $D_0$ with the central tag fixed.
+
+On a perfect action take all central tags and one free pair $(a,r)$ for each directed edge, copied at its two ends. Suppose two such words are confusable everywhere. Select one passing test at each site. When the two letters coincide every test passes, so choose any of them. Across an edge where the two tests differ, Lemma~\ref{switch} forces agreement between the words of the two endpoint balls and both extra symbols. Consequently, from a site with a changed central tag, every path of length at most $2h$ stays in the same test. A first switch would have that changed tag in its endpoint balls.
+
+Only real sites can have a central change. No $\bot,D$ change is possible. A $\bot,a_{uv}$ change in $B$ would require the opposite change in $C$ at $s$. Following $u^{-1}$ would give a real site with the joint detection, since $u^{-1}v=s$. The reverse case uses $v^{-1}$. A $\bot,L$ change would require a $\bot,D$ change, also impossible. Thus blank status never changes and a $D,L$ change is impossible. Any change within $\cA$ would be detected by following the inverse of its pair label. All tags therefore agree. So do all records. On an edge with the same test at each end the two requirements together check all of $a$. Edges with a switch have already been dealt with. Lemma~\ref{switch} now forces equality of $r$ as well.
+\end{proof}
+
+\section{What equality in the bound forces}
+
+Fix a code $\mathcal C$ of size $Q^n$. Within a word $X$ write $d_{g,o}(X)$ for the number of outgoing ports of type $(g,o)$ minus the number of incoming ones. Set
+\[
+ f(X)=\prod_{g,o}p_{g,o}^{d_{g,o}(X)}.
+\]
+We claim
+\begin{equation}\label{weights}
+ \sum_{X\in\mathcal C} f(X)^{-1}\le Q^n,\qquad
+ \sum_{X\in\mathcal C} f(X)\le Q^n.
+\end{equation}
+Fix the central tag array. For the test at $53$, independently for each site, port and possible record, guess the required coordinate uniformly. Keep a word if all guesses at its actual records succeed. Two survivors satisfy all extra requirements at $53$ even if their records differ. Thus the product of just the port matrices restricts to identity on the survivors, giving at most $R^{dn}$ survivors. For $X$ the product of the sizes guessed is $(\prod_g W(g))^n f(X)$. Taking expectations and summing over central arrays proves the first inequality. Use $71$ for the second.
+
+Since $t+t^{-1}\ge2$ with equality only at $t=1$ for $t>0$, every $f(X)=1$. Unique factorization gives $d_{g,o}(X)=0$ for every record. In each word separately match all equal record occurrences, outgoing to incoming, obtaining a permutation for each generator. Let $\Lambda_i(v)$ be the displayed color and tag at $v$ from $i$.
+For a matched edge from $i$ to $j$ with generator $g$, the two endpoint balls give
+\[
+ \Lambda_i(gv)=\Lambda_j(v),\qquad \Lambda_j(g^{-1}v)=\Lambda_i(v)\qquad (|v|\le6h).
+\]
+For a word of length at most $2h$, remove its first letter and
+apply the corresponding equality. Induction on the remaining
+length gives $\Lambda_i(w)=\Lambda_{iw}(e)$, with endpoints taken in this word's
+matched action. In particular each displayed array is a permutation of the corresponding central array. This does not identify the actual endpoint from the value of a repeated color.
+
+For the real matrices take unit Gram vectors, and tensor them over all sites and ports. The resulting vector $h_X$ lies in a space $\cH$ of dimension
+\[
+ \ell=R^{dn},
+\]
+padding by zero coordinates when needed. Fix all outgoing $a$ symbols at the $n$ sites and denote the resulting setting by $\mathbf a$. A nonzero inner product within this setting implies that the real port tests all pass. We will use the following central tag arrays, with all unspecified values blank.
+\begin{enumerate}
+\item A single nonblank marker in $B$ or $C$ at one site, with any value from $\cA$.
+\item A marker in $B$ at $x$ and another in $C$ at $y$, allowing $x=y$, with values $(D,D),(D,L)$ or $(L,D)$.
+\end{enumerate}
+For each such array the vectors $h_X$ form an orthonormal basis at every fixed setting. Indeed no central change occurs within the array. No displaced comparison can see two different values of $\cA$ in the same field, by the permutation property. No joint detection can occur since at least one required value is absent. A nonzero inner product $\langle h_X,h_Y\rangle$ for distinct words $X,Y$ with the same array
+and setting would therefore make test 5 pass everywhere, contrary to
+the code property. Thus each such family is orthonormal.
+For the number $m_{\tau,\mathbf a}$ of words at one of these central arrays
+$\tau$ and outgoing setting $\mathbf a$ we now have
+\[
+   m_{\tau,\mathbf a}\le\ell,\qquad
+   \sum_{\mathbf a} m_{\tau,\mathbf a}=D_0^n=\left(\prod_g W(g)\right)^n\ell .
+\]
+Indeed Proposition~\ref{lower} bounds the number at \emph{any} central
+array by $D_0^n$, and all $N^n$ arrays together contribute
+$Q^n=N^nD_0^n$. The sum over the $(\prod_g W(g))^n$ settings then
+forces $m_{\tau,\mathbf a}=\ell$ for each setting, proving the basis claim.
+
+\section{Multiplying the marker projections}
+
+Keep one setting fixed throughout. In the singleton $B$ basis for marker value $a$ at $x$ let $P_B^a(w,i,x)$ project onto the span of the basis vectors whose words display the marker at $w$ from $i$. For each $w,x,a$ these projections form an orthogonal resolution of identity over $i$, by uniqueness of the displaced marker. At fixed $x,a$ they commute for all $w,i$, being diagonal in that basis. Use analogous notation for $C$.
+
+We repeatedly use the following observation. Events on two orthonormal bases define the same projection if their indicators agree on every nonorthogonal pair across the bases. Expand a vector of one basis in the other to see this in both directions.
+
+\paragraph{Changing the value.}
+Compare two singleton $B$ bases at $x$ whose values form a pair labeled $w$. For a nonorthogonal pair of vectors the two $w$ appearances must coincide. Otherwise no real detection can fire, since the only central change is excluded from rule 4 and the pair of distinct nonblank values can trigger only rule 1 at $w$. Thus the projections coincide. Connectivity for each $w$ gives common projections $P_B(w,i,x)$ independent of $a$, and likewise $P_C$.
+
+\paragraph{Reversing a displacement.}
+Starting at $B=D$ at $x$, insert $C=L$ at $y$, then change this $L$ to $D$. Here $\bot,L$ and $D,L$ changes are handled by rule 3 alone. In particular $L\notin\cA$, so the second change does not trigger rule 1. Use the value-$D$ singleton basis for $P_B$, as permitted by value independence. In the first comparison a nonorthogonal pair must agree on all $B$ observations through radius $2h$ at $y$. Otherwise a $\bot,D$ change in $B$ there disables the central $\bot,L$ detection. No other detection is possible on this pair. In the second comparison the $D,L$ rule gives the same conclusion. Thus in the double $D,D$ basis the projection for seeing $B$ at $w$ from $y$ is $P_B(w,y,x)$. Interchange the fields to get the projection for seeing $C$ at $w^{-1}$ from $x$. Within each double-marker word these events coincide by its own permutations and uniqueness of both markers. Hence
+\begin{equation}\label{reverse}
+ P_B(w,y,x)=P_C(w^{-1},x,y).
+\end{equation}
+
+\paragraph{Multiplication.}
+For $(u,v)\in\cI$ put $s=u^{-1}v$. Compare the $B$ singleton of value $a_{uv}$ at $x$ with the $C$ singleton of value $b_{uv}$ at $y$. The projection
+\[
+ E=P_C(s,x,y)=P_B(s^{-1},y,x)
+\]
+is diagonal in both bases by \eqref{reverse}. Inside its image the $C$ word sees its marker at $s$ from $x$ and the $B$ word sees its marker at $s^{-1}$ from $y$. This disables both central detections. The unique $u$ appearance of $B$ and the unique $v$ appearance of $C$ must coincide on a nonorthogonal pair, as the joint detection is the only remaining possibility. The same reasoning applies at $x=y$. Apply the basis observation within the image of $E$ to get
+\begin{equation}\label{multiply}
+ P_B(u,i,x)E=P_C(v,i,y)E \qquad\text{for every }i .
+\end{equation}
+Taking $u=v=w$ and $x=y$ gives $E=I$, so both fields give the same projections for each $w\in W_{2h}$. Denote the resulting block matrix by $M_w$, with entry $P_B(w,i,x)$ in row $i$ and column $x$. The column resolutions and \eqref{reverse} give row resolutions too. Thus $M_w$ is unitary on $\cH^n$, $M_e=I$ and $M_{w^{-1}}=M_w^*$. Summing \eqref{multiply} over $x$ gives
+\[
+ M_u M_{u^{-1}v}=M_v\qquad(u,v\in W_h).
+\]
+Consequently every $M_w$ through length $h$ equals the corresponding generator product.
+
+Use the singleton $B$ basis of value $D$ at $i$ in the $i$th summand of $\cH^n$, complexifying the space. On a basis vector the diagonal block $M_w(i,i)$ is one exactly when its marker appears at $w$ from $i$. A claimed color return forces this occurrence by tag equality. Conversely the occurrence forces a return to the unique physical site of the marker in that word's permutations, hence the color returns. If the diagonal block is one on the vector, the unitary fixes it. Otherwise its image is orthogonal to it. This gives exactly the basis in Lemma~\ref{test}. We have proved
+\[
+ \exists n\ge1\quad \alpha(\strong{A}{n})=Q^n
+ \qquad\Longleftrightarrow\qquad M\text{ halts}.
+\]
+
+\section{Exponential convergence without changing the attaining lengths}\label{join}
+
+We give a general construction. Write $jX$ for $j$ disjoint copies of a graph $X$, and write $X\vee Y$ for the complete join, with every possible cross edge. If $X,Y$ have fitting matrices of ranks at most $u,v$ over the same field, their disjoint union has one of rank at most $u+v$, by direct sum. Their join has one of rank at most $\max(u,v)$ by using row and column factorizations in that common dimension since the cross entries are unrestricted. We use the following stronger fact about joins.
+
+\begin{lemma}\label{proper}
+Suppose $X,Y$ have fitting matrices over one field of ranks at most $l$ and strictly less than $l$, respectively. Every code of size $l^n$ on $X\vee Y$ uses only letters of $X$.
+\end{lemma}
+\begin{proof}
+Give each letter a column $c$ and row $r$ in dimension $l$ as above, with fitting entries given by the row times the column. Arrange that the $Y$ columns lie in a proper subspace $W$, by padding a rank factorization of the matrix for $Y$ of inner dimension at most $l-1$ with zeros. The tensor columns and rows of a full code are dual bases. Their outer products sum to the identity.
+
+Fix a coordinate, say the first, and sum the outer products for words starting in $Y$, obtaining $E$. For any invertible $l$-by-$l$ matrix $S$ replace the first-coordinate columns and rows for $Y$ by $Sc$ and $rS^{-1}$. These still give a fitting matrix there. The sum over the entire code remains identity and the terms starting in $X$ are unchanged. Thus the new sum for $Y$ is still $E$. Its image lies in $SW$ tensored with the remaining space for every $S$. The intersection of these subspaces is zero, as one can place $SW$ inside each coordinate hyperplane. Hence $E=0$. As a sum of outer products of corresponding dual basis elements it fixes each included column, so there are no such columns. Repeat at each coordinate.
+\end{proof}
+
+\paragraph{Complementary graphs.} We will need two fixed graphs $\mathsf{D},\mathsf{B}$ on the same set of $uv$ vertices, with the following properties.
+\begin{enumerate}
+\item Over $\F_{41}$ they have fitting ranks at most $u,v$, respectively. Also $\alpha(\mathsf{B})=v$.
+\item Over $\F_{83}$ the graph $\mathsf{D}$ has a fitting matrix of rank strictly less than $u$.
+\item The diagonal pairs form a code of size $uv$ on $\mathsf{D}\boxtimes\mathsf{B}$.
+\end{enumerate}
+For these graphs use the two-prime construction in the proof of Lemma~\ref{switch} below, with first prime $83$ and second prime $41$. On triples $(z,a,b)$ with $z$ binary let $\mathsf{B}$ have confusability given by the nonzero entries of the second matrix $V$, and let $\mathsf{D}$ be its simple complement. Take $u=2|{\cal A}_0|$ and $v=|{\cal B}_0|$, where ${\cal A}_0=A_0^2$ and ${\cal B}_0=B_0^2$ are the two free alphabets formed from the balls $A_0$ and $B_0$ there. Thus the number of vertices is $2|{\cal A}_0||{\cal B}_0|=uv$. At fixed $z,a$ the $v$ letters form an independent set in $\mathsf{B}$, whose fitting matrix $V$ has rank at most $v$. These sets partition $\mathsf{D}$ into $u$ cliques, giving a fitting matrix by equality of clique indices. The first matrix $P$ fits $\mathsf{D}$ since the two matrices have disjoint off-diagonal supports, and $\rank_{\F_{83}}P\le|{\cal A}_0|=u/2<u$. Two distinct vertices adjacent in $\mathsf{B}$ are nonadjacent in $\mathsf{D}$, and otherwise they separate in $\mathsf{B}$. Hence the diagonal pairs form a code.
+
+\begin{proposition}\label{amplify}
+Let $Q\ge1$ be an integer and $A$ a nonempty graph with fitting ranks at most $Q$ over both $\F_{41}$ and $\F_{83}$. For each integer $C\ge2$ one can effectively construct a connected graph $G$ with a fitting matrix of rank $Q'$ over $\F_{41}$ such that for every $n\ge1$,
+\[
+ (1-C^{-n})(Q')^n \le \alpha(\strong{G}{n})\le (Q')^n,
+ \qquad
+ \alpha(\strong{G}{n})=(Q')^n \ \Longleftrightarrow\
+ \alpha(\strong{A}{n})=Q^n.
+\]
+\end{proposition}
+\begin{proof}
+Form the graphs
+\[
+ X_0=(uA)\vee(Q\mathsf{D}),\qquad Y_0=(vA)\vee(Q\mathsf{B}),\qquad G_0=X_0\sqcup b_0Y_0,
+ \qquad Q'=Q(u+b_0v).
+\]
+Choose a positive integer $b_0$ with $\lambda=u/(u+b_0v)\le 1/(4C^2)$. Over $\F_{41}$ the ranks are bounded by $uQ,vQ,Q'$ respectively. A word on $G_0$ has a pattern specifying $X_0$ or one of the $b_0$ copies of $Y_0$ at each position. Distinct patterns always separate. Inside a pattern with $j$ occurrences of $X_0$ the tensor rank bound is $(uQ)^j(vQ)^{n-j}$. Their sum is $(Q')^n$.
+
+If $\alpha(\strong{A}{n})=Q^n$, use its full code in every pattern and choose independently the copy of $A$ at each site. This attains all the pattern bounds. Conversely equality requires the all-$X_0$ pattern to attain. Over $\F_{83}$ the two sides of $X_0$ have ranks at most $uQ$ and strictly less than $uQ$, respectively. Lemma~\ref{proper} forces all letters of its full code into $uA$. The maximum size on $uA$ is $u^n\alpha(\strong{A}{n})$, by splitting according to all copy indices. This proves the equivalence.
+
+Regardless of $A$, every pattern with $j\le n-j$ attains its bound. Pair each $X_0$ site with a different $Y_0$ site. In each pair use the diagonal code on $\mathsf{D}\boxtimes\mathsf{B}$ and choose the copies independently, obtaining $Q^2uv$ choices. Each unpaired $Y_0$ site supplies $Qv$ choices using $Q\mathsf{B}$. Under the pattern weights given by their bounds divided by $(Q')^n$, the number of $X_0$ sites is binomial with parameters $n,\lambda$. The mass of the remaining patterns is at most
+\[
+ \sum_{j>n/2}\binom nj \lambda^j(1-\lambda)^{n-j}\le 2^n \lambda^{n/2}\le C^{-n}.
+\]
+
+Finally add one universal vertex to $G_0$ to obtain $G$. This preserves every code optimum, since replacing this vertex by a fixed old letter never destroys a separating coordinate. Duplicating that letter's row and column preserves the rank bound. The estimates imply $\Theta(G)=Q'$, so the fitting matrix has rank exactly $Q'$.
+\end{proof}
+
+Apply Proposition~\ref{amplify} to the graph of Proposition~\ref{lower}.
+When no logical letter exists use $A=K_1$ and $Q=5$.
+In this case $\alpha(\strong{K_1}{n})=1<5^n$ for every $n\ge1$,
+so $L(G)$ is empty as required. In both cases the integer reported
+in Theorem~\ref{main} is the \emph{output} $Q'=Q(u+b_0v)$.
+It is at least $u=2|A_0|^2\ge5$ by the two-prime ball $A_0$ for $(p,q)=(83,41)$ below.
+This finishes the reduction subject to the matrix lemma.
+
+\section{Construction of the matrices}\label{sec:matrix}
+
+\begin{proof}[Proof of Lemma~\ref{switch}]
+Encode $Z$ by binary strings and use a separate factor for each bit and each ordered pair of distinct fields. For two fields it suffices to treat one bit $z$ and associate free symbols $(a,b)$ to that factor. We need symmetric tests $P,V$ with diagonal one over the first and second fields, respectively, having ranks at most $|{\cal A}_0|,|{\cal B}_0|$ for the alphabets of $a,b$. Each real test must be positive semidefinite. The required properties are
+\begin{enumerate}
+\item simultaneous passage forces equality of $z,a,b$,
+\item at fixed $z,b$ passage of $P$ forces $a$ equal,
+\item at fixed $z,a$ passage of $V$ forces $b$ equal.
+\end{enumerate}
+Reversing the two fields exchanges the symbols and tests. Thus for the order $(\mathbb R,\F_p)$ the outgoing matrix is the real positive semidefinite Gram construction below, with its own free symbol. Use $P$ at the outgoing end for the first field and equality of $a$ for all other outgoing tests. Use $V$ at the incoming end for the second field and equality of $b$ for all other incoming tests. Take $r$ to be the list of all free pairs, $R$ its number of settings, and multiply the entries over the factors. The matrices restrict tensor products, giving the rank bounds and real positivity. At different fields the corresponding ordered pair forces equality of every bit. At fixed $z$ all factors force equality of the two free symbols. This gives the lemma once the two constructions below are verified.
+
+\paragraph{Two odd primes.}
+For $p,q$ from the list take the group of even binary vectors of length $m=pq$. On it let $U$ test divisibility of Hamming distance by $p$. Over $\F_p$ its entries are
+\[
+ U(x,y)=1-\left(\sum_{i=1}^m(-1)^{x_i+y_i}\right)^{p-1}
+\]
+because the sum is $m$ minus twice the distance. Let $A_0$ be the ball of even weights through $p-1$. The expansion uses only products of evenly many distinct coordinate signs of degree at most $p-1$, each giving a rank-one matrix. Hence $\rank U\le |A_0|$. Its restriction to the ball is identity since distances there are even and below $2p$. Use $V_0,B_0$ similarly for $q$. Simultaneous nonzeros require distance divisible by $pq$ and even, hence zero.
+
+Choose maps $S_0$ on $\{0,1\}\times B_0$ and $T_0$ on $A_0$ into the group, each with pairwise distances greater than $2(p+q)$. For either greedy choice each selected image excludes at most a full cube ball of relative radius $4/41$, and each domain has size at most twice a ball of relative radius $1/41$. The bound $\sum_{i\le mt}\binom mi\le 2^{mH_2(t)}$ for $0<t\le1/2$ follows from the binomial distribution with parameter $t$, where $H_2$ is binary entropy in bits. The two entropy values are below $0.5$ and $0.2$ respectively, so the exclusions leave room among the $2^{m-1}$ points.
+
+For $a\in A_0^2,b\in B_0^2$ use binary addition and put
+\[
+ x_1=a_1+b_1+S_0(z,b_2),\qquad x_2=a_2+b_2+T_0(a_1).
+\]
+Pull back $U^{\otimes2}$ and $V_0^{\otimes2}$ along this map. Agreement of $x_1$ fixes $z,b_2$ by separation. Agreement of $x_2$ fixes $a_1$ and then both remaining symbols are recovered. At fixed $z,b$ the first differing component of $a$ forces a zero in the modular test for $p$. For $q$ read $b_2$ then $b_1$. These are all three properties.
+
+\paragraph{One odd prime and the reals.}
+Put $w=4p$ and let $\Gamma$ be the group of even binary vectors of length $w$ modulo complements, normalized by taking the first coordinate zero. It has size $2^{4p-2}$. The same test $U$ on these representatives now permits precisely distances $0$ and $2p$. Its rank is at most the size of $A_0$, the images of the even words of weight at most $p-1$ before normalization. These images are distinct, and the restriction is identity since complementing a word preserves divisibility. For $V_0$ use the Gram matrix of the normalized sign vectors in dimension $w$. Its entries $1-d_H(x,y)/(2p)$, with $d_H$ Hamming distance, are rational and vanish exactly at distance $2p$.
+
+There is a subset $B_0$ of $w$ elements giving an orthonormal basis of sign vectors. Indeed $t=4p-1$ is respectively $163,211,283,331$, all primes congruent to $3$ modulo $4$. Use the Paley construction. On $\F_t$ put $H_{ij}=\chi(i-j)$ for the quadratic character extended by zero. Then $H^\top=-H$, $H\one=0$, and $HH^\top=tI-\one\one^\top$. For distinct rows the ratio of the two differences runs once through all field values other than one on omitting the zero denominator, giving character sum $-1$. Border $H-I$ by a first row and column all plus. The rows are orthogonal, normalized in their first coordinate and of even binary weight. Thus $V_0$ restricts to identity on $B_0$. The sums $A_0+B_0$ are uniquely represented since nonzero differences of $B_0$ have weight $2p$ and differences of $A_0$ avoid that weight.
+
+Choose $F_0(z,a)$ in $\Gamma$ for $z$ binary and $a\in A_0$ so the translates $F_0(z,a)+B_0$ are disjoint. Each chosen $F_0(z,a)$ excludes $F_0(z,a)+B_0+B_0$, of size at most $w^2$. Greedy choice works since
+\[
+ 2 |A_0| w^2 \le 2(81/8)^p(4p)^2 < 2^{4p-2}.
+\]
+Indeed $|A_0|\le\sum_{i\le p}\binom{4p}{i}\le 2^p(3/2)^{4p}=(81/8)^p$ by weighting the binomial expansion at $1/2$. The strict inequality holds at $41$ and the ratio decreases thereafter. Put $j=2p-1$ and take $S_0:B_0^j\to \Gamma$ with equal fibers, possible since $|\Gamma|$ divides $w^j$. For each $z,a$ choose a permutation $\pi_{z,a}$ of $B_0^j$ such that
+\[
+ S_0(\pi_{z,a}(d))=S_0(d)+a+F_0(z,a).
+\]
+The two free symbols are now $(a,c)\in A_0\times A_0^j$ and $(b,d)\in B_0\times B_0^j$. Pull back the $(1+j)$-fold tensor tests of $U,V_0$ along the map
+\[
+ x=a+b+S_0(d),\qquad y=c+\pi_{z,a}(d).
+\]
+Simultaneous passage fixes $x,y$. The latter recovers $c$ and $\pi_{z,a}(d)$ by uniqueness of sums. Adding $S_0(\pi_{z,a}(d))$ to $x$ gives $b+F_0(z,a)$, recovering $b,z,a$ and then $d$. At fixed $z$ and opposite free symbol the modular test works by reading $a$ then $c$, and the real test by reading $d$ then $b$. The rank bounds follow by tensoring. All choices are effective by finite search.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCLV}
+Lewis Bowen, Michael Chapman, Alexander Lubotzky and Thomas Vidick.
+\emph{The Aldous--Lyons conjecture I: Subgroup tests}.
+\href{https://arxiv.org/abs/2408.00110v1}{arXiv:2408.00110v1}, 2024.
+\bibitem{BCV}
+Lewis Bowen, Michael Chapman and Thomas Vidick.
+\emph{The Aldous--Lyons conjecture II: Undecidability}.
+\href{https://arxiv.org/abs/2501.00173v1}{arXiv:2501.00173v1}, submitted 30 December 2024, dated 3 January 2025.
+\bibitem{Peng}
+Xuyang Peng. \emph{Noncomputability of capacity in classical multiuser channels}.
+\href{https://hexagonmath.org/2612.02428v1}{Hexagon 2612.02428v1}, 2026.
+\bibitem{Chen}
+Siwei Chen, Siqi Chen, Ziheng Liang, Shangqing Mao and Junqi Zuoning.
+\emph{Shannon Capacity of Finite Graphs: From Finite Codes to Product Laws}.
+\href{https://arxiv.org/abs/2612.24294v1}{arXiv:2612.24294v1}, 2026.
+\end{thebibliography}
+\end{document}
