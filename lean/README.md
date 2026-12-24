@@ -1,9 +1,21 @@
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda | a second proof checker, written independently, agrees with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_shannon-capacity-finite-attainment-undecidable/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: finite attainment of Shannon capacity is undecidable even when the capacity is given
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_shannon-capacity-finite-attainment-undecidable/
 
-<!-- LIVE-LINKS-START -->
-<!-- LIVE-LINKS-END -->
 
 Theorem numbers as in version 1 of the paper.
 
