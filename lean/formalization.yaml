@@ -1,0 +1,178 @@
+version: v0.4
+project:
+  name: >-
+    No algorithm can tell whether Shannon capacity is ever reached, even when its value is known
+  description: >-
+    Nine compared theorems covering all six main results of version 2 of the paper together with the three
+    corollaries of Theorem 1 and the Sections 4-5 converse, proved unconditionally from Lean's three standard
+    axioms with no cited hypotheses and no external computer checks. (Theorem 1: theorem1_main) For every
+    integer C >= 2, there is a computable map from programs (Nat.Partrec.Code) to connected finite graphs G,
+    integers Q >= 5, and F_41-fitting matrices of rank Q giving a sharp upper bound on the Shannon capacity
+    with Theta(G) = Q, 0 <= 1 - alpha(G^n)/Q^n <= C^(-n) for every n >= 1, and L(G) nonempty iff the program
+    halts on empty input. (Corollaries of Theorem
+    1: theorem1_undecidable, theorem1_re_complete, theorem1_no_computable_bound) For every C >= 2, on these
+    promise instances L(G) nonempty is undecidable, recursively enumerable complete (both r.e. membership and
+    many-one r.e. hardness), and admits no computable upper bound on the first attaining length of attaining
+    promise instances either in Q alone or in the encoded input. (Lemma 2: lemma2_test) Computable reduction
+    from programs to valid finite permutation tests with perfect-action completeness and finite-dimensional
+    complex unitary-model soundness, proved unconditionally by instantiating the vendored Apache-2.0 MIPRE
+    formalization of the tailored halting reduction of Bowen, Chapman and Vidick. (Lemma 3: lemma3_switch)
+    Computable construction sending every nZ >= 1 to outgoing and incoming symmetric switch matrices over
+    F_41, F_53, F_71, F_83 and R (with explicit rational entries) with diagonal 1, rank products <= R, real
+    PSD, and cross-field / same-field separation. (Proposition 4 and Sections 4-5 converse: prop4_and_converse)
+    Computable map from valid permutation tests to nonempty finite graphs A with F_41 and F_83 fitting
+    matrices of rank <= Q >= 1 such that every n-point perfect action gives alpha(A^n) = Q^n and conversely
+    any n >= 1 with alpha(A^n) = Q^n yields a finite-dimensional complex unitary model. (Lemma 5:
+    lemma5_proper_stmt) For finite graphs X and Y with fitting matrices over one common field of ranks <= l
+    and < l, every code of size l^n on X v Y uses only letters of X. (Proposition 6: prop6_amplify_effective)
+    For every C >= 2, finite nonempty A, Q >= 1, and F_41/F_83-fitting matrices of ranks <= Q, computable
+    amplification producing connected finite G, Q' >= 5, and an F_41-fitting matrix of exact rank Q' giving a
+    sharp upper bound on the Shannon capacity with Theta(G) = Q', relative deficit <= C^(-n), and
+    alpha(G^n) = (Q')^n iff alpha(A^n) = Q^n
+    for every n >= 1 (preserving the positive lengths attaining the supplied rank bound Q, not necessarily
+    L(A)). Effectivity is formalized using Mathlib Computable on the stated finite encodings.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CO, cs.CC, cs.IT]
+  msc2020: ["05C69", "94A24", "03D80", "05C76"]
+sources:
+- title: "No Algorithm Can Tell Whether Shannon Capacity Is Ever Reached, Even When Its Value Is Known"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25326767
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25326767
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25326767 is the concept DOI for all versions (version 1 is
+    10.5281/zenodo.25326768; version 2 is 10.5281/zenodo.25601804, with the same theorem numbers).
+    All six main results (Theorem 1 and its three corollaries, Lemma 2, Lemma 3, Proposition 4, Lemma 5,
+    effective Proposition 6) and the Sections 4-5 converse are formalized and proved unconditionally with
+    theorem numbers as in version 2.
+- title: "The Aldous-Lyons Conjecture II: Undecidability"
+  authors: [Lewis Bowen, Michael Chapman, Thomas Vidick]
+  id: arXiv:2501.00173
+  type: preprint
+  location: https://arxiv.org/abs/2501.00173
+  relationship: background
+  note: >-
+    Theorem 2.31 (tailored MIP* = RE). The computable tailored halting reduction of Bowen, Chapman and Vidick
+    needed for Lemma 2 (with nonhalting synchronous value at most 1/2) is proved in Lean through the vendored
+    Apache-2.0 MIPRE / MIPStarRE / V9Upstream modules rather than taken as a hypothesis.
+related_formalizations:
+- id: mipre-commit-5926bdff5db6
+  relationship: builds-on
+  note: >-
+    Vendored Apache License 2.0 Lean 4 libraries (MIPRE at commit 5926bdff5db6, together with supporting
+    Apache-2.0 MIPStarRE and V9Upstream modules; 1,335 transitive modules in lean/MIPRE, lean/MIPStarRE,
+    lean/V9Upstream, with 7 files adapted for Lean v4.35.0 and documented in THIRD_PARTY.md). Supplies the
+    unconditional proof of TailoredGameValue.TailoredHaltingReduction used by Lemma 2.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    No algorithm can tell whether Shannon capacity is ever reached, even when its value is known
+  abstract: >-
+    For a finite graph G, the Shannon capacity Theta(G) is the supremum of alpha(G^n)^(1/n) over n >= 1, and
+    the attainment set L(G) consists of those n >= 1 with alpha(G^n) = Theta(G)^n. The paper proves that for
+    every integer C >= 2 there is a computable map sending each Turing machine to a connected finite graph G,
+    an integer Q >= 5, and an F_41-fitting matrix of rank Q giving a sharp upper bound on the Shannon capacity
+    with Theta(G) = Q and relative deficit at most C^(-n) at every length n >= 1, such that L(G) is nonempty if and only if the machine halts on empty
+    input; in particular, deciding finite attainment on these promise instances is undecidable, recursively
+    enumerable complete, and admits no computable bound on the first attaining length of attaining promise
+    instances. This entry formalizes and proves unconditionally all six main results (Theorem 1 with its
+    three corollaries, Lemma 2, Lemma 3, Proposition 4, Lemma 5, effective Proposition 6) and the Sections
+    4-5 converse from Lean's three standard axioms alone.
+status:
+  scope: >-
+    Full: Theorem 1 (with undecidability, promise r.e.-completeness, and no computable attainment-length bound
+    on attaining promise instances), Lemma 2, Lemma 3, Proposition 4 (including the Sections 4-5 converse),
+    Lemma 5, and effective Proposition 6 of version 2 of the paper. Proved unconditionally from
+    [propext, Classical.choice, Quot.sound] with zero cited hypotheses and zero external computer checks; the
+    tailored halting reduction needed for Lemma 2 (computable, nonhalting synchronous value <= 1/2) is proved
+    in Lean via vendored Apache-2.0 MIPRE/MIPStarRE/V9Upstream modules. Effectivity is formalized via Mathlib
+    Computable on the stated finite encodings. CLAIM_MAP.tsv and WHAT_TO_READ.md give details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    Effectivity in Theorem 1, Lemma 2, Lemma 3, Proposition 4, and Proposition 6 is formalized using Mathlib
+    Computable on Primcodable finite encodings. Turing machines are represented by Mathlib Nat.Partrec.Code
+    with HaltsOnEmpty c := (c.eval 0).Dom, and finite permutation test acceptance predicates by finite CNF
+    formulas (PermTestData.clauses; out-of-range bit indices read false). In prop4_and_converse, the compared
+    theorem states existence of a computable graph construction with the required forward and converse
+    properties rather than exposing the Section 3 graph details (Q = N D_0 and singleton fallback) in the
+    theorem type; in prop6_amplify_effective, the two fitting matrices are explicit inputs rather than
+    existentially assumed. In theorem1_no_computable_bound, for every C >= 2 both nonexistence of a
+    computable bound in Q alone and in Encodable.encode x (equivalent to input length) are proved for
+    attaining promise instances. Real switch matrices in Lemma 3 carry explicit rational pairs divided in Q
+    and cast to R (with zero denominators decoding to 0). Lemma 5 uses a direct one-coordinate padding proof,
+    Section 7 chooses disjoint translates directly by counting, and Proposition 6 uses b = (2C)^2 u copies.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: ShannonAttain
+  statements:
+  - source: "Lemma 2: computable map from programs to valid finite permutation tests with perfect-action completeness and finite-dimensional complex unitary-model soundness. Proved unconditionally."
+    lean: ShannonAttain.lemma2_test
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3: computable map sending every nZ >= 1 to valid outgoing/incoming symmetric switch matrices over F_41, F_53, F_71, F_83 and R (with rational entries) with diagonal 1, rank products <= R, real PSD, and cross/same-field separation. Proved."
+    lean: ShannonAttain.lemma3_switch
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4 and Sections 4-5 converse: computable map from valid permutation tests to nonempty finite graphs A with F_41 and F_83 fitting matrices of rank <= Q >= 1, forward Q^n-code from any n-point perfect action, and converse extraction of a finite-dimensional complex unitary model from any n >= 1 with alpha(A^n) = Q^n. Proved."
+    lean: ShannonAttain.prop4_and_converse
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 5: for finite graphs X and Y with fitting matrices over one common field of ranks <= l and < l, every code of size l^n on X v Y uses only letters of X. Proved."
+    lean: ShannonAttain.lemma5_proper_stmt
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 6 (effective): computable map taking C >= 2, a finite nonempty graph A, Q >= 1, and F_41/F_83-fitting matrices of ranks <= Q to connected finite G, Q' >= 5, and an F_41-fitting matrix of exact rank Q' giving a sharp upper bound with Theta(G) = Q', relative deficit <= C^(-n), and alpha(G^n) = (Q')^n iff alpha(A^n) = Q^n for every n >= 1 (preserving positive lengths attaining the supplied rank bound Q). Proved."
+    lean: ShannonAttain.prop6_amplify_effective
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1: for every integer C >= 2, computable map from programs to connected finite graphs G, Q >= 5, and F_41-fitting matrices of rank Q giving a sharp upper bound with Theta(G) = Q, deficit <= C^(-n) for every n >= 1, and L(G) nonempty iff halting on empty input. Proved unconditionally."
+    lean: ShannonAttain.theorem1_main
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 ('In particular', undecidability): for every C >= 2, no computable predicate agrees with L(G) nonempty on the promise instances. Proved unconditionally."
+    lean: ShannonAttain.theorem1_undecidable
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 ('In particular', promise r.e.-completeness): for every C >= 2, L(G) nonempty on the promise instances is recursively enumerable and many-one r.e.-hard. Proved unconditionally."
+    lean: ShannonAttain.theorem1_re_complete
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 ('In particular', no computable bound on the first attaining length): for every C >= 2, no computable B bounds the least attaining length of attaining promise instances (with L(G) nonempty) either as B Q or as B (Encodable.encode x). Proved unconditionally."
+    lean: ShannonAttain.theorem1_no_computable_bound
+    module: RegistryChallenge
+    status: proved

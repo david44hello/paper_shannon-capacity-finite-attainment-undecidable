@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ShannonAttain",
+  "definition_names": [],
+  "theorem_names": [
+    "ShannonAttain.lemma2_test",
+    "ShannonAttain.lemma3_switch",
+    "ShannonAttain.prop4_and_converse",
+    "ShannonAttain.lemma5_proper_stmt",
+    "ShannonAttain.prop6_amplify_effective",
+    "ShannonAttain.theorem1_main",
+    "ShannonAttain.theorem1_undecidable",
+    "ShannonAttain.theorem1_re_complete",
+    "ShannonAttain.theorem1_no_computable_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

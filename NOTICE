@@ -1,0 +1,8 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository includes vendored Lean 4 modules licensed under the Apache License 2.0:
+- MIPRE (commit 5926bdff5db6, Copyright (c) 2026 Thomas Vidick and MIPRE contributors,
+  including CSLib MultiTape modules Copyright (c) 2025 Bolton Bailey and 2026 Christian Reitwiessner)
+- MIPStarRE and V9Upstream (Apache License 2.0)
+
+See THIRD_PARTY.md for exact provenance and the list of files adapted for Lean v4.35.0.
