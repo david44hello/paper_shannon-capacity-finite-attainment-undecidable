@@ -16,6 +16,8 @@ All 9 of 9 compared statements are proved unconditionally from Lean's three stan
 
 Theorem numbers as in version 2 of the paper.
 
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000023&version=1
+
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_shannon-capacity-finite-attainment-undecidable/
 
 ## Contents
